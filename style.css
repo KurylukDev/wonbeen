@@ -75,3 +75,7 @@
     .lid, .heart, .glow { transition-duration: .01s; transition-delay: 0s; }
     .open .heart { animation: none; }
   }
+  .letter .scene { margin: 3.5rem auto 0; max-width: 440px; font-size: 0; }
+  .scene svg { display: block; width: 100%; height: auto; }
+  .bulb { animation: tw 1.8s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .bulb { animation: none; } }
