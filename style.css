@@ -1,0 +1,77 @@
+  :root {
+    color-scheme: dark;
+    --night: #0a1330;
+    --night-glow: #172a66;
+    --gift: #9fd0ff;
+    --gift-shade: #7db4ec;
+    --ribbon: #eaf5ff;
+    --heart: #ff5d7d;
+    --text: #f3f7ff;
+    --muted: #a9bde6;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: radial-gradient(ellipse at 50% 70%, var(--night-glow), var(--night) 65%);
+    color: var(--text);
+    font-family: "Gowun Batang", "Noto Serif KR", "Malgun Gothic", Georgia, serif;
+    background-attachment: fixed;
+    text-align: center;
+    overflow-x: hidden;
+  }
+  .screen { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 0 20px; }
+  .letter { display: none; position: relative; z-index: 1; max-width: 30rem; margin: 0 auto; padding: 8svh 24px 16svh; }
+  .open .letter { display: block; }
+  .letter p { margin: 0 0 1.6em; font-size: clamp(1.15rem, 4.6vw, 1.45rem); line-height: 1.9; word-break: keep-all; opacity: 0; transform: translateY(14px); transition: opacity .9s ease, transform .9s ease; }
+  .letter p.in { opacity: 1; transform: none; }
+  .letter .love { margin: .15em 0 0; font-size: clamp(3.4rem, 19vw, 6.4rem); line-height: 1.05; font-weight: 700; letter-spacing: .04em; color: var(--heart); text-shadow: 0 0 28px rgba(255,93,125,.6); }
+  .letter .love-ko { margin: 1.4em 0 0; font-size: clamp(3.4rem, 19vw, 6.4rem); line-height: 1.05; font-weight: 700; letter-spacing: .04em; color: var(--heart); text-shadow: 0 0 28px rgba(255,93,125,.6); }
+  @media (prefers-reduced-motion: reduce) { .letter p { transition: none; opacity: 1; transform: none; } }
+  :root { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  #fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  header, .stage, footer { position: relative; z-index: 1; }
+  header { padding-top: clamp(44px, 8svh, 72px); }
+  #snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  .lights { position: absolute; top: env(safe-area-inset-top, 0px); left: 0; right: 0; height: 40px; z-index: 2; pointer-events: none; }
+  .lights span { position: absolute; width: 10px; height: 14px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: currentColor; box-shadow: 0 0 12px 3px currentColor; transform: translateX(-50%); animation: tw 1.8s ease-in-out infinite; }
+  @keyframes tw { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+  .tree { position: absolute; bottom: 0; width: clamp(48px, 16vw, 86px); height: auto; filter: drop-shadow(0 0 10px rgba(91,224,143,.25)); }
+  .tree.l { left: calc(-1 * clamp(48px, 16vw, 86px) - 10px); }
+  .tree.r { right: calc(-1 * clamp(48px, 16vw, 86px) - 10px); transform: scale(.82); transform-origin: 50% 100%; }
+  @media (prefers-reduced-motion: reduce) { .lights span { animation: none; } }
+  .screen { position: relative; overflow-x: clip; }
+  .beach { position: absolute; left: 0; right: 0; bottom: 0; height: clamp(80px, 14svh, 130px); z-index: 0; pointer-events: none; }
+  .wave { position: absolute; left: 0; bottom: 0; width: 200%; height: 55%; animation: drift 11s linear infinite; }
+  .wave.b { height: 85%; animation-duration: 18s; animation-direction: reverse; }
+  @keyframes drift { to { transform: translateX(-50%); } }
+  .surf { position: absolute; bottom: 36%; left: 0; width: clamp(80px, 24vw, 120px); animation: glide 16s linear infinite; }
+  .surf svg { display: block; width: 100%; height: auto; animation: bob 2.2s ease-in-out infinite; }
+  @keyframes glide { from { transform: translateX(-140px); } to { transform: translateX(100vw); } }
+  @keyframes bob { 50% { transform: translateY(-6px) rotate(-3deg); } }
+  footer { color: var(--text); text-shadow: 0 1px 6px rgba(10,19,48,.9); }
+  @media (prefers-reduced-motion: reduce) { .wave, .surf, .surf svg { animation: none; } .surf { left: 14%; } }
+  h1 { margin: 0; font-weight: 700; font-size: clamp(2rem, 9vw, 3.8rem); line-height: 1.1; letter-spacing: 0.01em; }
+  header p { margin: 8px 0 0; font-size: clamp(1.05rem, 4.2vw, 1.5rem); color: var(--muted); line-height: 1.35; }
+  .stage { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+  .heart-slot { height: clamp(130px, 24svh, 220px); display: flex; align-items: flex-end; justify-content: center; }
+  .heart { height: 100%; width: auto; max-width: 84vw; transform: scale(0) translateY(60px); opacity: 0; transform-origin: 50% 100%; transition: transform .9s cubic-bezier(.2,1.4,.4,1) .55s, opacity .4s ease .55s; filter: drop-shadow(0 0 18px rgba(255,93,125,.55)); }
+  .open .heart { transform: scale(1) translateY(0); opacity: 1; animation: beat 1.6s ease-in-out 1.6s infinite; }
+  @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+  .heart text { fill: #fff; font-family: inherit; text-anchor: middle; font-weight: 700; }
+  .gift { background: none; border: 0; padding: 0; cursor: pointer; width: clamp(150px, 52vw, 210px); -webkit-tap-highlight-color: transparent; border-radius: 12px; }
+  .gift:focus-visible { outline: 3px solid var(--ribbon); outline-offset: 6px; }
+  .gift svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 0 22px rgba(159,208,255,.35)); }
+  .lid { transform-box: fill-box; transform-origin: 0% 100%; transition: transform .7s cubic-bezier(.3,1.3,.5,1); }
+  .open .lid { transform: translate(34px, -52px) rotate(24deg); }
+  .glow { opacity: 0; transition: opacity .6s ease .2s; }
+  .open .glow { opacity: 1; }
+  footer { padding-bottom: clamp(18px, 4svh, 36px); font-size: clamp(.85rem, 3.2vw, 1rem); color: var(--muted); min-height: 3.2em; }
+  footer span { display: block; }
+  .hint-open { display: none; }
+  .open .hint-closed { display: none; }
+  .open .hint-open { display: block; }
+  @media (prefers-reduced-motion: reduce) {
+    .lid, .heart, .glow { transition-duration: .01s; transition-delay: 0s; }
+    .open .heart { animation: none; }
+  }
