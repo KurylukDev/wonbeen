@@ -1,81 +1,331 @@
   :root {
-    color-scheme: dark;
-    --night: #0a1330;
-    --night-glow: #172a66;
-    --gift: #9fd0ff;
-    --gift-shade: #7db4ec;
-    --ribbon: #eaf5ff;
-    --heart: #ff5d7d;
-    --text: #f3f7ff;
-    --muted: #a9bde6;
-  }
-  * { box-sizing: border-box; }
-  html, body { height: 100%; margin: 0; }
-  body {
-    background: radial-gradient(ellipse at 50% 70%, var(--night-glow), var(--night) 65%);
-    color: var(--text);
-    font-family: "Gowun Batang", "Noto Serif KR", "Malgun Gothic", Georgia, serif;
-    background-attachment: fixed;
-    text-align: center;
-    overflow-x: hidden;
-  }
-  .screen { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 0 20px; }
-  .letter { display: none; position: relative; z-index: 1; max-width: 30rem; margin: 0 auto; padding: 8svh 24px 16svh; }
-  .open .letter { display: block; }
-  .letter p { margin: 0 0 1.6em; font-size: clamp(1.15rem, 4.6vw, 1.45rem); line-height: 1.9; word-break: keep-all; opacity: 0; transform: translateY(14px); transition: opacity .9s ease, transform .9s ease; }
-  .letter p.in { opacity: 1; transform: none; }
-  .letter .love { margin: .15em 0 0; font-size: clamp(3.4rem, 19vw, 6.4rem); line-height: 1.05; font-weight: 700; letter-spacing: .04em; color: var(--heart); text-shadow: 0 0 28px rgba(255,93,125,.6); }
-  .letter .love-ko { margin: 1.4em 0 0; font-size: clamp(3.4rem, 19vw, 6.4rem); line-height: 1.05; font-weight: 700; letter-spacing: .04em; color: var(--heart); text-shadow: 0 0 28px rgba(255,93,125,.6); }
-  @media (prefers-reduced-motion: reduce) { .letter p { transition: none; opacity: 1; transform: none; } }
-  :root { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
-  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
-  #fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
-  header, .stage, footer { position: relative; z-index: 1; }
-  header { padding-top: clamp(44px, 8svh, 72px); }
-  #snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
-  .lights { position: absolute; top: env(safe-area-inset-top, 0px); left: 0; right: 0; height: 40px; z-index: 2; pointer-events: none; }
-  .lights span { position: absolute; width: 10px; height: 14px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: currentColor; box-shadow: 0 0 12px 3px currentColor; transform: translateX(-50%); animation: tw 1.8s ease-in-out infinite; }
-  @keyframes tw { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
-  .tree { position: absolute; bottom: 0; width: clamp(48px, 16vw, 86px); height: auto; filter: drop-shadow(0 0 10px rgba(91,224,143,.25)); }
-  .tree.l { left: calc(-1 * clamp(48px, 16vw, 86px) - 10px); }
-  .tree.r { right: calc(-1 * clamp(48px, 16vw, 86px) - 10px); transform: scale(.82); transform-origin: 50% 100%; }
-  @media (prefers-reduced-motion: reduce) { .lights span { animation: none; } }
-  .screen { position: relative; overflow-x: clip; }
-  .beach { position: absolute; left: 0; right: 0; bottom: 0; height: clamp(80px, 14svh, 130px); z-index: 0; pointer-events: none; }
-  .wave { position: absolute; left: 0; bottom: 0; width: 200%; height: 55%; animation: drift 11s linear infinite; }
-  .wave.b { height: 85%; animation-duration: 18s; animation-direction: reverse; }
-  @keyframes drift { to { transform: translateX(-50%); } }
-  .surf { position: absolute; bottom: 36%; left: 0; width: clamp(80px, 24vw, 120px); animation: glide 16s linear infinite; }
-  .surf svg { display: block; width: 100%; height: auto; animation: bob 2.2s ease-in-out infinite; }
-  @keyframes glide { from { transform: translateX(-140px); } to { transform: translateX(100vw); } }
-  @keyframes bob { 50% { transform: translateY(-6px) rotate(-3deg); } }
-  footer { color: var(--text); text-shadow: 0 1px 6px rgba(10,19,48,.9); }
-  @media (prefers-reduced-motion: reduce) { .wave, .surf, .surf svg { animation: none; } .surf { left: 14%; } }
-  h1 { margin: 0; font-weight: 700; font-size: clamp(2rem, 9vw, 3.8rem); line-height: 1.1; letter-spacing: 0.01em; }
-  header p { margin: 8px 0 0; font-size: clamp(1.05rem, 4.2vw, 1.5rem); color: var(--muted); line-height: 1.35; }
-  .stage { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
-  .heart-slot { height: clamp(130px, 24svh, 220px); display: flex; align-items: flex-end; justify-content: center; }
-  .heart { height: 100%; width: auto; max-width: 84vw; transform: scale(0) translateY(60px); opacity: 0; transform-origin: 50% 100%; transition: transform .9s cubic-bezier(.2,1.4,.4,1) .55s, opacity .4s ease .55s; filter: drop-shadow(0 0 18px rgba(255,93,125,.55)); }
-  .open .heart { transform: scale(1) translateY(0); opacity: 1; animation: beat 1.6s ease-in-out 1.6s infinite; }
-  @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
-  .heart text { fill: #fff; font-family: inherit; text-anchor: middle; font-weight: 700; }
-  .gift { background: none; border: 0; padding: 0; cursor: pointer; width: clamp(150px, 52vw, 210px); -webkit-tap-highlight-color: transparent; border-radius: 12px; }
-  .gift:focus-visible { outline: 3px solid var(--ribbon); outline-offset: 6px; }
-  .gift svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 0 22px rgba(159,208,255,.35)); }
-  .lid { transform-box: fill-box; transform-origin: 0% 100%; transition: transform .7s cubic-bezier(.3,1.3,.5,1); }
-  .open .lid { transform: translate(34px, -52px) rotate(24deg); }
-  .glow { opacity: 0; transition: opacity .6s ease .2s; }
-  .open .glow { opacity: 1; }
-  footer { padding-bottom: clamp(18px, 4svh, 36px); font-size: clamp(.85rem, 3.2vw, 1rem); color: var(--muted); min-height: 3.2em; }
-  footer span { display: block; }
-  .hint-open { display: none; }
-  .open .hint-closed { display: none; }
-  .open .hint-open { display: block; }
-  @media (prefers-reduced-motion: reduce) {
-    .lid, .heart, .glow { transition-duration: .01s; transition-delay: 0s; }
-    .open .heart { animation: none; }
-  }
-  .letter .scene { margin: 3.5rem auto 0; max-width: 440px; font-size: 0; }
-  .scene svg { display: block; width: 100%; height: auto; }
-  .bulb { animation: tw 1.8s ease-in-out infinite; }
-  @media (prefers-reduced-motion: reduce) { .bulb { animation: none; } }
+  color-scheme: dark;
+  --noche: #0a1330;
+  --noche-brillo: #172a66;
+  --texto: #f3f7ff;
+  --texto-suave: #a9bde6;
+  --blanco: #ffffff;
+  --corazon: #ff5d7d;
+  --sombra-regalo: rgba(159, 208, 255, 0.35);
+  --sombra-corazon: rgba(255, 93, 125, 0.55);
+  --sombra-texto: rgba(10, 19, 48, 0.9);
+  --resplandor-amor: rgba(255, 93, 125, 0.6);
+
+  /* Luces de la guirnalda */
+  --luz-roja: #ff4d5e;
+  --luz-dorada: #ffd98a;
+  --luz-verde: #5be08f;
+  --luz-celeste: #9fd0ff;
+
+  /* Colores que lee script.js para dibujar en los lienzos */
+  --estrella: #ffffff;
+  --fuego-celeste: #9fd0ff;
+  --fuego-blanco: #ffffff;
+  --fuego-rosa: #ff8fa8;
+  --fuego-dorado: #ffd98a;
+  --fuego-violeta: #b9a6ff;
+  --fuego-rojo: #ff4d5e;
+  --fuego-verde: #5be08f;
+
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html, body { height: 100%; margin: 0; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+
+body {
+  background: radial-gradient(ellipse at 50% 70%, var(--noche-brillo), var(--noche) 65%);
+  background-attachment: fixed;
+  color: var(--texto);
+  font-family: "Gowun Batang", "Noto Serif KR", "Malgun Gothic", Georgia, serif;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* ---------- Lienzos de fondo (estrellas y fuegos artificiales) ---------- */
+#estrellas, #fuegos {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---------- Primera pantalla ---------- */
+.pantalla {
+  position: relative;
+  overflow-x: clip;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+header, .escenario, footer { position: relative; z-index: 1; }
+
+header { padding-top: clamp(44px, 8svh, 72px); }
+h1 { margin: 0; font-weight: 700; font-size: clamp(2rem, 9vw, 3.8rem); line-height: 1.1; letter-spacing: 0.01em; }
+header p { margin: 8px 0 0; font-size: clamp(1.05rem, 4.2vw, 1.5rem); color: var(--texto-suave); line-height: 1.35; }
+
+/* ---------- Escenario: corazón, regalo y árboles ---------- */
+.escenario {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.hueco-corazon {
+  height: clamp(130px, 24svh, 220px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.corazon {
+  height: 100%;
+  width: auto;
+  max-width: 84vw;
+  opacity: 0;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 0 18px var(--sombra-corazon));
+}
+.latido { transform-box: fill-box; transform-origin: center; }
+.corazon text { fill: var(--blanco); font-family: inherit; text-anchor: middle; font-weight: 700; }
+
+.regalo {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  width: clamp(150px, 52vw, 210px);
+  border-radius: 12px;
+  -webkit-tap-highlight-color: transparent;
+}
+.regalo:focus-visible { outline: 3px solid var(--texto); outline-offset: 6px; }
+.regalo svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 0 22px var(--sombra-regalo)); }
+.tapa { transform-box: fill-box; transform-origin: 0% 100%; }
+.brillo { opacity: 0; }
+
+.arbol {
+  --ancho-arbol: clamp(48px, 16vw, 86px);
+  position: absolute;
+  bottom: 0;
+  width: var(--ancho-arbol);
+  height: auto;
+}
+.arbol-izq { left: calc(-1 * var(--ancho-arbol) - 10px); }
+.arbol-der { right: calc(-1 * var(--ancho-arbol) - 10px); transform: scale(0.82); transform-origin: 50% 100%; }
+
+/* ---------- Texto de ayuda de abajo ---------- */
+footer {
+  padding-bottom: clamp(18px, 4svh, 36px);
+  min-height: 3.2em;
+  font-size: clamp(0.85rem, 3.2vw, 1rem);
+  color: var(--texto);
+  text-shadow: 0 1px 6px var(--sombra-texto);
+}
+footer span { display: block; }
+.ayuda-abierta { display: none; }
+.abierto .ayuda-cerrada { display: none; }
+.abierto .ayuda-abierta { display: block; }
+
+/* ---------- Guirnalda de luces (arriba) ---------- */
+.luces {
+  position: absolute;
+  top: env(safe-area-inset-top, 0px);
+  left: 0;
+  right: 0;
+  height: 40px;
+  z-index: 2;
+  pointer-events: none;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+}
+.luces .foco {
+  width: 10px;
+  height: 14px;
+  margin-top: 4px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: currentColor;
+  box-shadow: 0 0 12px 3px currentColor;
+}
+.luces .foco:nth-child(4n + 1) { color: var(--luz-roja); }
+.luces .foco:nth-child(4n + 2) { color: var(--luz-dorada); margin-top: 16px; }
+.luces .foco:nth-child(4n + 3) { color: var(--luz-verde); margin-top: 16px; }
+.luces .foco:nth-child(4n + 4) { color: var(--luz-celeste); }
+
+/* ---------- Playa: olas y Papá Noel surfista ---------- */
+.playa {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(80px, 14svh, 130px);
+  z-index: 0;
+  pointer-events: none;
+}
+.ola { position: absolute; left: 0; bottom: 0; width: 200%; height: 55%; }
+.ola-fondo { height: 85%; }
+.surfista { position: absolute; left: 0; bottom: 36%; width: clamp(80px, 24vw, 120px); }
+.surfista svg { display: block; width: 100%; height: auto; }
+
+/* ---------- Mensaje final (aparece al bajar) ---------- */
+.carta {
+  display: none;
+  position: relative;
+  z-index: 1;
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 8svh 24px 16svh;
+}
+.abierto .carta { display: block; }
+.carta p {
+  margin: 0 0 1.6em;
+  font-size: clamp(1.15rem, 4.6vw, 1.45rem);
+  line-height: 1.9;
+  word-break: keep-all;
+  opacity: 0;
+}
+.carta .amor-coreano {
+  margin: 1.4em 0 0;
+  font-size: clamp(3.4rem, 19vw, 6.4rem);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--corazon);
+  text-shadow: 0 0 28px var(--resplandor-amor);
+}
+
+/* ---------- Escena final: la casa y los autos ---------- */
+.carta .escena { margin: 3.5rem auto 0; max-width: 440px; font-size: 0; }
+.escena svg { display: block; width: 100%; height: auto; }
+
+/* ---------- Si la persona prefiere menos movimiento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .surfista { left: 14%; }
+  .carta p { opacity: 1; }
+}
+
+/* =====================================================
+   Colores de los dibujos (casa, autos, Papá Noel, árboles...)
+   En el HTML: rel- = relleno, tra- = trazo, par- = parada de degradado
+   ===================================================== */
+:root {
+  --dibujo-asta-reno: #7a5230;
+  --dibujo-blanco: #fff;
+  --dibujo-borde-techo: #2a303b;
+  --dibujo-celeste: #9fd0ff;
+  --dibujo-celeste-muy-claro: #eaf5ff;
+  --dibujo-celeste-nudo: #cfe7ff;
+  --dibujo-celeste-sombra: #7db4ec;
+  --dibujo-celeste-tapa: #b4daff;
+  --dibujo-cerezo: #d06a9c;
+  --dibujo-cerezo-claro: #e287b2;
+  --dibujo-chimenea: #9aa4b5;
+  --dibujo-dorado: #ffd98a;
+  --dibujo-flor-blanca: #f3f1f5;
+  --dibujo-flor-gris: #e9e6ee;
+  --dibujo-grava: #5d6677;
+  --dibujo-gris-azulado: #2b3547;
+  --dibujo-gris-azulado-oscuro: #1d2533;
+  --dibujo-ladrillo: #a8453a;
+  --dibujo-luz-faro: #ffe9a8;
+  --dibujo-luz-honda: #fff4c8;
+  --dibujo-madera: #6b4a2f;
+  --dibujo-mortero: #7e3029;
+  --dibujo-negro: #000;
+  --dibujo-negro-auto: #10151f;
+  --dibujo-negro-gafas: #1a1a2a;
+  --dibujo-negro-rueda: #0b0d14;
+  --dibujo-ola-fondo: #132a63;
+  --dibujo-ola-frente: #1d4596;
+  --dibujo-pasto: #1d4a2c;
+  --dibujo-piel: #f6c9a0;
+  --dibujo-pino: #12402f;
+  --dibujo-pino-oscuro: #0e3326;
+  --dibujo-plateado: #b9c1cd;
+  --dibujo-plateado-borde: #7f8a9c;
+  --dibujo-plateado-brillo: #d9e0ea;
+  --dibujo-plateado-oscuro: #8b95a5;
+  --dibujo-porton: #2a2f3a;
+  --dibujo-puerta: #2d3a4a;
+  --dibujo-reflejo: #6b82a8;
+  --dibujo-rojo-claro: #ff6b7a;
+  --dibujo-rojo-navidad: #ff4d5e;
+  --dibujo-rojo-santa: #e0384f;
+  --dibujo-rosa-corazon: #ff5d7d;
+  --dibujo-techo: #3b4352;
+  --dibujo-tronco: #5a3b2a;
+  --dibujo-turquesa-short: #3bb8e8;
+  --dibujo-verde-copa: #1a6a47;
+  --dibujo-verde-copa-claro: #1f7a52;
+  --dibujo-verde-copa-oscuro: #155a3c;
+  --dibujo-verde-hoja: #3fa56b;
+  --dibujo-verde-luz: #5be08f;
+  --dibujo-vidrio: #7fa6d6;
+}
+.tra-asta-reno { stroke: var(--dibujo-asta-reno); }
+.rel-blanco { fill: var(--dibujo-blanco); }
+.tra-borde-techo { stroke: var(--dibujo-borde-techo); }
+.rel-celeste { fill: var(--dibujo-celeste); }
+.rel-celeste-muy-claro { fill: var(--dibujo-celeste-muy-claro); }
+.rel-celeste-nudo { fill: var(--dibujo-celeste-nudo); }
+.rel-celeste-sombra { fill: var(--dibujo-celeste-sombra); }
+.rel-celeste-tapa { fill: var(--dibujo-celeste-tapa); }
+.rel-cerezo { fill: var(--dibujo-cerezo); }
+.rel-cerezo-claro { fill: var(--dibujo-cerezo-claro); }
+.rel-chimenea { fill: var(--dibujo-chimenea); }
+.rel-dorado { fill: var(--dibujo-dorado); }
+.rel-flor-blanca { fill: var(--dibujo-flor-blanca); }
+.rel-flor-gris { fill: var(--dibujo-flor-gris); }
+.rel-grava { fill: var(--dibujo-grava); }
+.rel-gris-azulado { fill: var(--dibujo-gris-azulado); }
+.rel-gris-azulado-oscuro { fill: var(--dibujo-gris-azulado-oscuro); }
+.rel-ladrillo { fill: var(--dibujo-ladrillo); }
+.par-luz-faro { stop-color: var(--dibujo-luz-faro); }
+.rel-luz-faro { fill: var(--dibujo-luz-faro); }
+.rel-luz-honda { fill: var(--dibujo-luz-honda); }
+.rel-madera { fill: var(--dibujo-madera); }
+.tra-mortero { stroke: var(--dibujo-mortero); }
+.rel-negro { fill: var(--dibujo-negro); }
+.rel-negro-auto { fill: var(--dibujo-negro-auto); }
+.tra-negro-auto { stroke: var(--dibujo-negro-auto); }
+.rel-negro-gafas { fill: var(--dibujo-negro-gafas); }
+.rel-negro-rueda { fill: var(--dibujo-negro-rueda); }
+.rel-ola-fondo { fill: var(--dibujo-ola-fondo); }
+.rel-ola-frente { fill: var(--dibujo-ola-frente); }
+.rel-pasto { fill: var(--dibujo-pasto); }
+.rel-piel { fill: var(--dibujo-piel); }
+.tra-piel { stroke: var(--dibujo-piel); }
+.rel-pino { fill: var(--dibujo-pino); }
+.rel-pino-oscuro { fill: var(--dibujo-pino-oscuro); }
+.rel-plateado { fill: var(--dibujo-plateado); }
+.tra-plateado-borde { stroke: var(--dibujo-plateado-borde); }
+.rel-plateado-brillo { fill: var(--dibujo-plateado-brillo); }
+.rel-plateado-oscuro { fill: var(--dibujo-plateado-oscuro); }
+.rel-porton { fill: var(--dibujo-porton); }
+.rel-puerta { fill: var(--dibujo-puerta); }
+.tra-reflejo { stroke: var(--dibujo-reflejo); }
+.rel-rojo-claro { fill: var(--dibujo-rojo-claro); }
+.rel-rojo-navidad { fill: var(--dibujo-rojo-navidad); }
+.rel-rojo-santa { fill: var(--dibujo-rojo-santa); }
+.tra-rojo-santa { stroke: var(--dibujo-rojo-santa); }
+.rel-rosa-corazon { fill: var(--dibujo-rosa-corazon); }
+.rel-techo { fill: var(--dibujo-techo); }
+.tra-techo { stroke: var(--dibujo-techo); }
+.rel-tronco { fill: var(--dibujo-tronco); }
+.rel-turquesa-short { fill: var(--dibujo-turquesa-short); }
+.rel-verde-copa { fill: var(--dibujo-verde-copa); }
+.rel-verde-copa-claro { fill: var(--dibujo-verde-copa-claro); }
+.rel-verde-copa-oscuro { fill: var(--dibujo-verde-copa-oscuro); }
+.tra-verde-hoja { stroke: var(--dibujo-verde-hoja); }
+.rel-verde-luz { fill: var(--dibujo-verde-luz); }
+.rel-vidrio { fill: var(--dibujo-vidrio); }
+
+/* Dibujos que solo guardan formas para reutilizar */
+.definiciones { position: absolute; width: 0; height: 0; }
