@@ -1,4 +1,11 @@
-  :root {
+  /* =====================================================
+   Feliz Navidad, Wonbeen
+   Aquí van los colores, las posiciones y los tamaños.
+   Las animaciones están en script.js
+   ===================================================== */
+
+/* ---------- Colores y medidas generales ---------- */
+:root {
   color-scheme: dark;
   --noche: #0a1330;
   --noche-brillo: #172a66;
