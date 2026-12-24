@@ -5,45 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Feliz Navidad, Wonbeen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-<canvas id="snow" aria-hidden="true"></canvas>
-<canvas id="fx" aria-hidden="true"></canvas>
-<div class="lights" id="lights" aria-hidden="true"></div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="tree">
-  <path d="M28 92 C27 74 24 66 20 58 L26 60 C28 64 30 70 32 76 C34 68 38 62 44 56 L42 64 C36 70 34 80 34 92Z" fill="#6b4a2f"/>
-  <ellipse cx="30" cy="30" rx="29" ry="22" fill="#1a6a47"/>
-  <ellipse cx="18" cy="42" rx="17" ry="12" fill="#1f7a52"/>
-  <ellipse cx="44" cy="40" rx="15" ry="11" fill="#155a3c"/>
-  <circle cx="14" cy="26" r="2.6" fill="#ff4d5e"/><circle cx="26" cy="16" r="2.6" fill="#ff4d5e"/>
-  <circle cx="38" cy="22" r="2.6" fill="#ff6b7a"/><circle cx="48" cy="32" r="2.6" fill="#ff4d5e"/>
-  <circle cx="20" cy="38" r="2.6" fill="#ff6b7a"/><circle cx="34" cy="34" r="2.6" fill="#ff4d5e"/>
-  <circle cx="44" cy="44" r="2.6" fill="#ff6b7a"/><circle cx="10" cy="44" r="2.6" fill="#ff4d5e"/>
-  <circle cx="30" cy="46" r="2.6" fill="#ff4d5e"/><circle cx="24" cy="27" r="2.6" fill="#ff6b7a"/>
+<canvas id="estrellas" aria-hidden="true"></canvas>
+<canvas id="fuegos" aria-hidden="true"></canvas>
+<div class="luces" id="luces" aria-hidden="true"></div>
+<svg class="definiciones" aria-hidden="true"><defs><g id="arbol">
+  <path d="M28 92 C27 74 24 66 20 58 L26 60 C28 64 30 70 32 76 C34 68 38 62 44 56 L42 64 C36 70 34 80 34 92Z" class="rel-madera"/>
+  <ellipse cx="30" cy="30" rx="29" ry="22" class="rel-verde-copa"/>
+  <ellipse cx="18" cy="42" rx="17" ry="12" class="rel-verde-copa-claro"/>
+  <ellipse cx="44" cy="40" rx="15" ry="11" class="rel-verde-copa-oscuro"/>
+  <circle cx="14" cy="26" r="2.6" class="rel-rojo-navidad"/><circle cx="26" cy="16" r="2.6" class="rel-rojo-navidad"/>
+  <circle cx="38" cy="22" r="2.6" class="rel-rojo-claro"/><circle cx="48" cy="32" r="2.6" class="rel-rojo-navidad"/>
+  <circle cx="20" cy="38" r="2.6" class="rel-rojo-claro"/><circle cx="34" cy="34" r="2.6" class="rel-rojo-navidad"/>
+  <circle cx="44" cy="44" r="2.6" class="rel-rojo-claro"/><circle cx="10" cy="44" r="2.6" class="rel-rojo-navidad"/>
+  <circle cx="30" cy="46" r="2.6" class="rel-rojo-navidad"/><circle cx="24" cy="27" r="2.6" class="rel-rojo-claro"/>
 </g></defs></svg>
 
-<section class="screen">
-<div class="beach" aria-hidden="true">
-  <svg class="wave b" viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0 40 Q90 0 180 40 T360 40 T540 40 T720 40 T900 40 T1080 40 T1260 40 T1440 40 V100 H0Z" fill="#132a63"/></svg>
-  <div class="surf"><svg viewBox="0 0 120 92">
-    <ellipse cx="60" cy="82" rx="58" ry="6" fill="#eaf5ff"/><rect x="18" y="80" width="84" height="3" fill="#ff4d5e"/>
-    <path d="M47 72 L47 80 M70 72 L70 80" stroke="#f6c9a0" stroke-width="8" stroke-linecap="round" fill="none"/>
-    <ellipse cx="46" cy="80" rx="6" ry="2.6" fill="#f6c9a0"/><ellipse cx="71" cy="80" rx="6" ry="2.6" fill="#f6c9a0"/>
-    <path d="M42 60 L76 60 L79 72 L63 72 L59 66 L55 72 L39 72Z" fill="#3bb8e8"/><rect x="40" y="68.5" width="38" height="2" fill="#fff"/>
-    <path d="M50 38 L28 30 M68 38 L92 44" stroke="#f6c9a0" stroke-width="6.5" stroke-linecap="round" fill="none"/>
-    <circle cx="26" cy="29" r="4.5" fill="#f6c9a0"/><circle cx="94" cy="45" r="4.5" fill="#f6c9a0"/>
-    <ellipse cx="59" cy="48" rx="20" ry="17" fill="#e0384f"/>
-    <path d="M52 38 L43 35 M66 38 L76 41" stroke="#e0384f" stroke-width="10" stroke-linecap="round" fill="none"/>
-    <circle cx="49" cy="45" r="2.2" fill="#fff"/><circle cx="58" cy="52" r="2.2" fill="#5be08f"/><circle cx="68" cy="46" r="2.2" fill="#ffd98a"/>
-    <circle cx="52" cy="57" r="2.2" fill="#ffd98a"/><circle cx="66" cy="57" r="2.2" fill="#fff"/><circle cx="73" cy="52" r="2.2" fill="#5be08f"/><circle cx="45" cy="52" r="2.2" fill="#5be08f"/>
-    <circle cx="59" cy="22" r="10" fill="#f6c9a0"/>
-    <path d="M49 24 Q59 46 69 24 Q59 31 49 24Z" fill="#fff"/>
-    <rect x="51" y="21" width="16" height="4.5" rx="2.2" fill="#1a1a2a"/>
-    <path d="M49 17 Q50 1 63 2 Q75 3 70 17Z" fill="#e0384f"/><rect x="47" y="14" width="25" height="6" rx="3" fill="#fff"/>
-    <path d="M63 3 Q82 -2 82 14" stroke="#e0384f" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="82" cy="17" r="5" fill="#fff"/>
+<section class="pantalla">
+<div class="playa" aria-hidden="true">
+  <svg class="ola ola-fondo" viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0 40 Q90 0 180 40 T360 40 T540 40 T720 40 T900 40 T1080 40 T1260 40 T1440 40 V100 H0Z" class="rel-ola-fondo"/></svg>
+  <div class="surfista"><svg viewBox="0 0 120 92">
+    <ellipse cx="60" cy="82" rx="58" ry="6" class="rel-celeste-muy-claro"/><rect x="18" y="80" width="84" height="3" class="rel-rojo-navidad"/>
+    <path d="M47 72 L47 80 M70 72 L70 80" stroke-width="8" stroke-linecap="round" fill="none" class="tra-piel"/>
+    <ellipse cx="46" cy="80" rx="6" ry="2.6" class="rel-piel"/><ellipse cx="71" cy="80" rx="6" ry="2.6" class="rel-piel"/>
+    <path d="M42 60 L76 60 L79 72 L63 72 L59 66 L55 72 L39 72Z" class="rel-turquesa-short"/><rect x="40" y="68.5" width="38" height="2" class="rel-blanco"/>
+    <path d="M50 38 L28 30 M68 38 L92 44" stroke-width="6.5" stroke-linecap="round" fill="none" class="tra-piel"/>
+    <circle cx="26" cy="29" r="4.5" class="rel-piel"/><circle cx="94" cy="45" r="4.5" class="rel-piel"/>
+    <ellipse cx="59" cy="48" rx="20" ry="17" class="rel-rojo-santa"/>
+    <path d="M52 38 L43 35 M66 38 L76 41" stroke-width="10" stroke-linecap="round" fill="none" class="tra-rojo-santa"/>
+    <circle cx="49" cy="45" r="2.2" class="rel-blanco"/><circle cx="58" cy="52" r="2.2" class="rel-verde-luz"/><circle cx="68" cy="46" r="2.2" class="rel-dorado"/>
+    <circle cx="52" cy="57" r="2.2" class="rel-dorado"/><circle cx="66" cy="57" r="2.2" class="rel-blanco"/><circle cx="73" cy="52" r="2.2" class="rel-verde-luz"/><circle cx="45" cy="52" r="2.2" class="rel-verde-luz"/>
+    <circle cx="59" cy="22" r="10" class="rel-piel"/>
+    <path d="M49 24 Q59 46 69 24 Q59 31 49 24Z" class="rel-blanco"/>
+    <rect x="51" y="21" width="16" height="4.5" rx="2.2" class="rel-negro-gafas"/>
+    <path d="M49 17 Q50 1 63 2 Q75 3 70 17Z" class="rel-rojo-santa"/><rect x="47" y="14" width="25" height="6" rx="3" class="rel-blanco"/>
+    <path d="M63 3 Q82 -2 82 14" stroke-width="6" fill="none" stroke-linecap="round" class="tra-rojo-santa"/><circle cx="82" cy="17" r="5" class="rel-blanco"/>
   </svg></div>
-  <svg class="wave f" viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0 40 Q90 0 180 40 T360 40 T540 40 T720 40 T900 40 T1080 40 T1260 40 T1440 40 V100 H0Z" fill="#1d4596"/></svg>
+  <svg class="ola ola-frente" viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0 40 Q90 0 180 40 T360 40 T540 40 T720 40 T900 40 T1080 40 T1260 40 T1440 40 V100 H0Z" class="rel-ola-frente"/></svg>
   </div>
 <header>
   <h1 lang="ko">메리 크리스마스, 원빈</h1>
@@ -51,94 +51,111 @@
   <p lang="en">Merry Christmas, Wonbeen</p>
 </header>
 
-<main class="stage" id="stage">
-  <div class="heart-slot">
-    <svg class="heart" viewBox="0 0 200 175" role="img" aria-label="I miss you. 보고 싶어.">
-      <path d="M100 172 C22 112 2 72 2 46 C2 19 22 2 49 2 C71 2 90 13 100 31 C110 13 129 2 151 2 C178 2 198 19 198 46 C198 72 178 112 100 172 Z" fill="#ff5d7d"/>
+<main class="escenario" id="escenario">
+  <div class="hueco-corazon">
+    <svg class="corazon" viewBox="0 0 200 175" role="img" aria-label="I miss you. 보고 싶어."><g class="latido">
+      <path d="M100 172 C22 112 2 72 2 46 C2 19 22 2 49 2 C71 2 90 13 100 31 C110 13 129 2 151 2 C178 2 198 19 198 46 C198 72 178 112 100 172 Z" class="rel-rosa-corazon"/>
       <text x="100" y="74" font-size="27" lang="ko">보고 싶어</text>
       <text x="100" y="108" font-size="25" lang="en">I miss you</text>
-    </svg>
+    </g></svg>
   </div>
-  <svg class="tree l" viewBox="0 0 60 92" aria-hidden="true"><use href="#tree"/></svg>
-  <svg class="tree r" viewBox="0 0 60 92" aria-hidden="true"><use href="#tree"/></svg>
-  <button class="gift" id="gift" aria-pressed="false" aria-label="Abrir regalo / Open gift / 선물 열기">
+  <svg class="arbol arbol-izq" viewBox="0 0 60 92" aria-hidden="true"><use href="#arbol"/></svg>
+  <svg class="arbol arbol-der" viewBox="0 0 60 92" aria-hidden="true"><use href="#arbol"/></svg>
+  <button class="regalo" id="regalo" aria-pressed="false" aria-label="Abrir regalo / Open gift / 선물 열기">
     <svg viewBox="0 0 200 190" aria-hidden="true">
-      <ellipse class="glow" cx="100" cy="92" rx="70" ry="16" fill="#fff" opacity=".9"/>
-      <rect x="30" y="88" width="140" height="98" rx="6" fill="#9fd0ff"/>
-      <rect x="30" y="88" width="140" height="14" fill="#7db4ec"/>
-      <rect x="91" y="88" width="18" height="98" fill="#eaf5ff"/>
-      <g class="lid">
-        <rect x="20" y="62" width="160" height="30" rx="6" fill="#b4daff"/>
-        <rect x="91" y="62" width="18" height="30" fill="#eaf5ff"/>
-        <path d="M100 62 C78 20 40 38 62 58 C72 66 92 64 100 62 Z" fill="#eaf5ff"/>
-        <path d="M100 62 C122 20 160 38 138 58 C128 66 108 64 100 62 Z" fill="#eaf5ff"/>
-        <circle cx="100" cy="60" r="8" fill="#cfe7ff"/>
+      <ellipse class="brillo rel-blanco" cx="100" cy="92" rx="70" ry="16" opacity=".9"/>
+      <rect x="30" y="88" width="140" height="98" rx="6" class="rel-celeste"/>
+      <rect x="30" y="88" width="140" height="14" class="rel-celeste-sombra"/>
+      <rect x="91" y="88" width="18" height="98" class="rel-celeste-muy-claro"/>
+      <g class="tapa">
+        <rect x="20" y="62" width="160" height="30" rx="6" class="rel-celeste-tapa"/>
+        <rect x="91" y="62" width="18" height="30" class="rel-celeste-muy-claro"/>
+        <path d="M100 62 C78 20 40 38 62 58 C72 66 92 64 100 62 Z" class="rel-celeste-muy-claro"/>
+        <path d="M100 62 C122 20 160 38 138 58 C128 66 108 64 100 62 Z" class="rel-celeste-muy-claro"/>
+        <circle cx="100" cy="60" r="8" class="rel-celeste-nudo"/>
       </g>
     </svg>
   </button>
-    <span class="hint-closed">선물을 눌러 보세요</span>
+    <span class="ayuda-cerrada">선물을 눌러 보세요</span>
+
 </main>
 
 <footer>
-  <span class="hint-open">↓↓↓ 아래로 내려 보세요 ↓↓↓</span>
+  <span class="ayuda-abierta">↓↓↓ 아래로 내려 보세요 ↓↓↓</span>
 </footer>
 </section>
 
-<section class="letter" id="letter">
+<section class="carta" id="carta">
   <p lang="ko">내 삶에 나타나 줘서 고마워.</p>
   <p lang="ko">내가 가질 수 있을 줄 몰랐던 기쁨들을 선물해 줘서 고마워.</p>
   <p lang="ko">같은 곳에서 너와 더 많은 시간을 보낼 수 있다면 정말 좋겠어.</p>
   <p lang="ko">우리는 다시 만날 거라는 걸 알아.</p>
   <p lang="ko">기다리는 건 힘들겠지만, 우리가 해낼 수 있다는 걸 알아.</p>
   <p lang="en">See you in Germany/Denmark</p>
-  <p class="love-ko" lang="ko">많이 좋아해</p>
-  <p class="scene" role="img" aria-label="Una casa de ladrillo rojo con techo gris oscuro, luces de Navidad y un auto gris oscuro estacionado de frente, con patente KHH83"><svg viewBox="0 0 360 215" aria-hidden="true">
+  <p class="amor-coreano" lang="ko">많이 좋아해</p>
+  <p class="escena" role="img" aria-label="Una casa de ladrillo rojo con techo gris oscuro, luces de Navidad y un auto gris oscuro estacionado de frente, con patente KHH83, junto a un Honda Fit plateado con patente LUR853"><svg viewBox="0 0 360 215" aria-hidden="true">
     <defs>
-      <pattern id="brick" width="12" height="6" patternUnits="userSpaceOnUse"><rect width="12" height="6" fill="#a8453a"/><path d="M0 5.5H12M6 0V5.5" stroke="#7e3029" stroke-width="1"/></pattern>
-      <radialGradient id="glow"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+      <pattern id="ladrillo" width="12" height="6" patternUnits="userSpaceOnUse"><rect width="12" height="6" class="rel-ladrillo"/><path d="M0 5.5H12M6 0V5.5" stroke-width="1" class="tra-mortero"/></pattern>
+      <radialGradient id="resplandor"><stop offset="0" stop-opacity=".85" class="par-luz-faro"/><stop offset="1" stop-opacity="0" class="par-luz-faro"/></radialGradient>
     </defs>
-    <path d="M236 150 Q224 96 246 44 Q268 96 258 150Z" fill="#0e3326"/><path d="M262 150 Q250 80 276 30 Q302 80 290 150Z" fill="#12402f"/>
-    <path d="M292 150 Q282 100 306 52 Q330 100 318 150Z" fill="#0e3326"/><path d="M320 160 Q312 110 336 60 Q360 110 352 160Z" fill="#12402f"/>
-    <path d="M200 130 Q192 96 210 60 Q226 96 220 130Z" fill="#0e3326"/>
-    <rect x="0" y="168" width="360" height="47" fill="#1d4a2c"/>
-    <path d="M196 170 L360 164 L360 215 L120 215Z" fill="#5d6677"/>
-    <rect x="325" y="124" width="4" height="46" fill="#6b4a2f"/>
-    <path d="M327 124 Q311 108 300 112 M327 124 Q323 104 317 98 M327 124 Q337 104 347 100 M327 124 Q345 112 355 118 M327 124 Q327 100 327 94" stroke="#3fa56b" stroke-width="3" stroke-linecap="round" fill="none"/>
-    <rect x="142" y="98" width="60" height="70" fill="url(#brick)"/><polygon points="136,102 172,62 208,102" fill="#3b4352" stroke="#2a303b" stroke-width="1.5"/>
-    <rect x="150" y="108" width="18" height="18" fill="#ffd98a" stroke="#2a303b" stroke-width="1.5"/><path d="M159 108 V126" stroke="#2a303b"/>
-    <rect x="84" y="84" width="58" height="84" fill="url(#brick)"/><polygon points="78,88 113,44 148,88" fill="#3b4352" stroke="#2a303b" stroke-width="1.5"/>
-    <rect x="111" y="30" width="3" height="18" fill="#9aa4b5"/>
-    <rect x="104" y="96" width="14" height="34" fill="#ffd98a" stroke="#2a303b" stroke-width="1.5"/><path d="M111 96 V130 M104 113 H118" stroke="#2a303b"/>
-    <polygon points="92,134 172,134 182,146 82,146" fill="#3b4352" stroke="#2a303b" stroke-width="1.2"/>
-    <rect x="98" y="150" width="16" height="16" fill="#ffd98a" stroke="#2a303b" stroke-width="1.2"/><rect x="152" y="150" width="16" height="16" fill="#ffd98a" stroke="#2a303b" stroke-width="1.2"/>
-    <rect x="124" y="148" width="16" height="20" rx="1" fill="#2d3a4a"/><circle cx="132" cy="156" r="5" fill="none" stroke="#3fa56b" stroke-width="2.4"/><circle cx="132" cy="151" r="2" fill="#ff4d5e"/>
-    <circle class="bulb" cx="96" cy="148" r="2.4" fill="#ff4d5e" style="animation-delay:0.0s"/><circle class="bulb" cx="104" cy="150" r="2.4" fill="#ffd98a" style="animation-delay:0.2s"/><circle class="bulb" cx="112" cy="148" r="2.4" fill="#5be08f" style="animation-delay:0.4s"/><circle class="bulb" cx="120" cy="150" r="2.4" fill="#9fd0ff" style="animation-delay:0.6s"/><circle class="bulb" cx="128" cy="148" r="2.4" fill="#ff4d5e" style="animation-delay:0.8s"/><circle class="bulb" cx="136" cy="150" r="2.4" fill="#ffd98a" style="animation-delay:1.0s"/><circle class="bulb" cx="144" cy="148" r="2.4" fill="#5be08f" style="animation-delay:1.2s"/><circle class="bulb" cx="152" cy="150" r="2.4" fill="#9fd0ff" style="animation-delay:1.4s"/><circle class="bulb" cx="160" cy="148" r="2.4" fill="#ff4d5e" style="animation-delay:1.6s"/><circle class="bulb" cx="168" cy="150" r="2.4" fill="#ffd98a" style="animation-delay:1.8s"/><circle class="bulb" cx="176" cy="148" r="2.4" fill="#5be08f" style="animation-delay:2.0s"/>
-    <polygon points="176,112 232,66 288,112" fill="url(#brick)"/>
-    <rect x="176" y="112" width="112" height="62" fill="url(#brick)"/>
-    <polyline points="166,116 232,58 298,116" fill="none" stroke="#3b4352" stroke-width="6" stroke-linejoin="round"/>
-    <rect x="220" y="88" width="24" height="16" fill="#ffd98a" stroke="#2a303b" stroke-width="1.5"/><path d="M232 88 V104" stroke="#2a303b"/>
-    <rect x="184" y="140" width="46" height="34" fill="#2a2f3a"/><rect x="236" y="140" width="46" height="34" fill="#2a2f3a"/>
-    <path d="M184 152 H230 M184 163 H230 M236 152 H282 M236 163 H282" stroke="#3b4352" stroke-width="1"/>
-    <rect x="36" y="120" width="5" height="48" fill="#5a3b2a"/>
-    <ellipse cx="38" cy="98" rx="34" ry="26" fill="#d06a9c"/><ellipse cx="20" cy="108" rx="20" ry="16" fill="#e287b2"/><ellipse cx="60" cy="106" rx="22" ry="16" fill="#e287b2"/>
-    <rect x="54" y="146" width="4" height="24" fill="#5a3b2a"/>
-    <ellipse cx="56" cy="138" rx="30" ry="18" fill="#f3f1f5"/><ellipse cx="40" cy="147" rx="16" ry="11" fill="#fff"/><ellipse cx="74" cy="147" rx="16" ry="11" fill="#e9e6ee"/>
+    <path d="M236 150 Q224 96 246 44 Q268 96 258 150Z" class="rel-pino-oscuro"/><path d="M262 150 Q250 80 276 30 Q302 80 290 150Z" class="rel-pino"/>
+    <path d="M292 150 Q282 100 306 52 Q330 100 318 150Z" class="rel-pino-oscuro"/><path d="M320 160 Q312 110 336 60 Q360 110 352 160Z" class="rel-pino"/>
+    <path d="M200 130 Q192 96 210 60 Q226 96 220 130Z" class="rel-pino-oscuro"/>
+    <rect x="0" y="168" width="360" height="47" class="rel-pasto"/>
+    <path d="M196 170 L360 164 L360 215 L120 215Z" class="rel-grava"/>
+    <rect x="325" y="124" width="4" height="46" class="rel-madera"/>
+    <path d="M327 124 Q311 108 300 112 M327 124 Q323 104 317 98 M327 124 Q337 104 347 100 M327 124 Q345 112 355 118 M327 124 Q327 100 327 94" stroke-width="3" stroke-linecap="round" fill="none" class="tra-verde-hoja"/>
+    <rect x="142" y="98" width="60" height="70" fill="url(#ladrillo)"/><polygon points="136,102 172,62 208,102" stroke-width="1.5" class="rel-techo tra-borde-techo"/>
+    <rect x="150" y="108" width="18" height="18" stroke-width="1.5" class="rel-dorado tra-borde-techo"/><path d="M159 108 V126" class="tra-borde-techo"/>
+    <rect x="84" y="84" width="58" height="84" fill="url(#ladrillo)"/><polygon points="78,88 113,44 148,88" stroke-width="1.5" class="rel-techo tra-borde-techo"/>
+    <rect x="111" y="30" width="3" height="18" class="rel-chimenea"/>
+    <rect x="104" y="96" width="14" height="34" stroke-width="1.5" class="rel-dorado tra-borde-techo"/><path d="M111 96 V130 M104 113 H118" class="tra-borde-techo"/>
+    <polygon points="92,134 172,134 182,146 82,146" stroke-width="1.2" class="rel-techo tra-borde-techo"/>
+    <rect x="98" y="150" width="16" height="16" stroke-width="1.2" class="rel-dorado tra-borde-techo"/><rect x="152" y="150" width="16" height="16" stroke-width="1.2" class="rel-dorado tra-borde-techo"/>
+    <rect x="124" y="148" width="16" height="20" rx="1" class="rel-puerta"/><circle cx="132" cy="156" r="5" fill="none" stroke-width="2.4" class="tra-verde-hoja"/><circle cx="132" cy="151" r="2" class="rel-rojo-navidad"/>
+    <circle class="foco rel-rojo-navidad" cx="96" cy="148" r="2.4"/><circle class="foco rel-dorado" cx="104" cy="150" r="2.4"/><circle class="foco rel-verde-luz" cx="112" cy="148" r="2.4"/><circle class="foco rel-celeste" cx="120" cy="150" r="2.4"/><circle class="foco rel-rojo-navidad" cx="128" cy="148" r="2.4"/><circle class="foco rel-dorado" cx="136" cy="150" r="2.4"/><circle class="foco rel-verde-luz" cx="144" cy="148" r="2.4"/><circle class="foco rel-celeste" cx="152" cy="150" r="2.4"/><circle class="foco rel-rojo-navidad" cx="160" cy="148" r="2.4"/><circle class="foco rel-dorado" cx="168" cy="150" r="2.4"/><circle class="foco rel-verde-luz" cx="176" cy="148" r="2.4"/>
+    <polygon points="176,112 232,66 288,112" fill="url(#ladrillo)"/>
+    <rect x="176" y="112" width="112" height="62" fill="url(#ladrillo)"/>
+    <polyline points="166,116 232,58 298,116" fill="none" stroke-width="6" stroke-linejoin="round" class="tra-techo"/>
+    <rect x="220" y="88" width="24" height="16" stroke-width="1.5" class="rel-dorado tra-borde-techo"/><path d="M232 88 V104" class="tra-borde-techo"/>
+    <rect x="184" y="140" width="46" height="34" class="rel-porton"/><rect x="236" y="140" width="46" height="34" class="rel-porton"/>
+    <path d="M184 152 H230 M184 163 H230 M236 152 H282 M236 163 H282" stroke-width="1" class="tra-techo"/>
+    <rect x="36" y="120" width="5" height="48" class="rel-tronco"/>
+    <ellipse cx="38" cy="98" rx="34" ry="26" class="rel-cerezo"/><ellipse cx="20" cy="108" rx="20" ry="16" class="rel-cerezo-claro"/><ellipse cx="60" cy="106" rx="22" ry="16" class="rel-cerezo-claro"/>
+    <rect x="54" y="146" width="4" height="24" class="rel-tronco"/>
+    <ellipse cx="56" cy="138" rx="30" ry="18" class="rel-flor-blanca"/><ellipse cx="40" cy="147" rx="16" ry="11" class="rel-blanco"/><ellipse cx="74" cy="147" rx="16" ry="11" class="rel-flor-gris"/>
     <g transform="translate(-38 20)">
-    <ellipse cx="270" cy="178" rx="42" ry="4" fill="#000" opacity=".35"/>
-    <circle cx="243" cy="154" r="16" fill="url(#glow)"/><circle cx="297" cy="154" r="16" fill="url(#glow)"/>
-    <path d="M258 108 L254 96 M254 98 L248 94 M255 102 L249 101 M282 108 L286 96 M286 98 L292 94 M285 102 L291 101" stroke="#7a5230" stroke-width="2.4" stroke-linecap="round" fill="none"/>
-    <rect x="238" y="166" width="12" height="12" rx="2" fill="#0b0d14"/><rect x="290" y="166" width="12" height="12" rx="2" fill="#0b0d14"/>
-    <rect x="228" y="124" width="8" height="7" rx="2" fill="#1d2533"/><rect x="304" y="124" width="8" height="7" rx="2" fill="#1d2533"/>
-    <path d="M242 142 L250 112 Q251 108 256 108 L284 108 Q289 108 290 112 L298 142Z" fill="#2b3547" stroke="#6b82a8" stroke-opacity=".5" stroke-width=".8"/>
-    <rect x="232" y="140" width="76" height="34" rx="9" fill="#2b3547" stroke="#6b82a8" stroke-opacity=".5" stroke-width=".8"/>
-    <path d="M249 139 L255 115 Q256 113 258 113 L282 113 Q284 113 285 115 L291 139Z" fill="#7fa6d6" opacity=".85"/>
-    <path d="M270 139 L282 115 M270 139 L258 118" stroke="#10151f" stroke-width="1" opacity=".5"/>
-    <path d="M236 147 Q270 140 304 147" fill="none" stroke="#6b82a8" stroke-opacity=".5" stroke-width="1"/>
-    <path d="M236 148 L252 148 L254 156 L236 158Z M304 148 L288 148 L286 156 L304 158Z" fill="#ffe9a8"/>
-    <rect x="256" y="152" width="28" height="9" rx="3" fill="#10151f"/><circle cx="270" cy="156" r="4" fill="#ff4d5e"/>
-    <rect x="236" y="162" width="68" height="8" rx="4" fill="#1d2533"/>
-    <rect x="254" y="163" width="32" height="10" rx="1.5" fill="#fff" stroke="#10151f" stroke-width=".7"/>
-    <text x="270" y="171" text-anchor="middle" font-size="8" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#10151f" textLength="26" lengthAdjust="spacingAndGlyphs">KHH83</text>
+    <ellipse cx="270" cy="178" rx="42" ry="4" opacity=".35" class="rel-negro"/>
+    <circle cx="243" cy="154" r="16" fill="url(#resplandor)"/><circle cx="297" cy="154" r="16" fill="url(#resplandor)"/>
+    <path d="M258 108 L254 96 M254 98 L248 94 M255 102 L249 101 M282 108 L286 96 M286 98 L292 94 M285 102 L291 101" stroke-width="2.4" stroke-linecap="round" fill="none" class="tra-asta-reno"/>
+    <rect x="238" y="166" width="12" height="12" rx="2" class="rel-negro-rueda"/><rect x="290" y="166" width="12" height="12" rx="2" class="rel-negro-rueda"/>
+    <rect x="228" y="124" width="8" height="7" rx="2" class="rel-gris-azulado-oscuro"/><rect x="304" y="124" width="8" height="7" rx="2" class="rel-gris-azulado-oscuro"/>
+    <path d="M242 142 L250 112 Q251 108 256 108 L284 108 Q289 108 290 112 L298 142Z" stroke-opacity=".5" stroke-width=".8" class="rel-gris-azulado tra-reflejo"/>
+    <rect x="232" y="140" width="76" height="34" rx="9" stroke-opacity=".5" stroke-width=".8" class="rel-gris-azulado tra-reflejo"/>
+    <path d="M249 139 L255 115 Q256 113 258 113 L282 113 Q284 113 285 115 L291 139Z" opacity=".85" class="rel-vidrio"/>
+    <path d="M270 139 L282 115 M270 139 L258 118" stroke-width="1" opacity=".5" class="tra-negro-auto"/>
+    <path d="M236 147 Q270 140 304 147" fill="none" stroke-opacity=".5" stroke-width="1" class="tra-reflejo"/>
+    <path d="M236 148 L252 148 L254 156 L236 158Z M304 148 L288 148 L286 156 L304 158Z" class="rel-luz-faro"/>
+    <rect x="256" y="152" width="28" height="9" rx="3" class="rel-negro-auto"/><circle cx="270" cy="156" r="4" class="rel-rojo-navidad"/>
+    <rect x="236" y="162" width="68" height="8" rx="4" class="rel-gris-azulado-oscuro"/>
+    <rect x="254" y="163" width="32" height="10" rx="1.5" stroke-width=".7" class="rel-blanco tra-negro-auto"/>
+    <text x="270" y="171" text-anchor="middle" font-size="8" font-weight="700" font-family="Arial, Helvetica, sans-serif" textLength="26" lengthAdjust="spacingAndGlyphs" class="rel-negro-auto">KHH83</text>
+    </g>
+    <g transform="translate(316 198)">
+      <ellipse cx="0" cy="0" rx="42" ry="4" opacity=".35" class="rel-negro"/>
+      <circle cx="-27" cy="-26" r="16" fill="url(#resplandor)"/><circle cx="27" cy="-26" r="16" fill="url(#resplandor)"/>
+      <rect x="-32" y="-12" width="12" height="12" rx="2" class="rel-negro-rueda"/><rect x="20" y="-12" width="12" height="12" rx="2" class="rel-negro-rueda"/>
+      <rect x="-46" y="-52" width="8" height="7" rx="2" class="rel-plateado-oscuro"/><rect x="38" y="-52" width="8" height="7" rx="2" class="rel-plateado-oscuro"/>
+      <path d="M-30 -36 L-24 -64 Q-23 -68 -18 -68 L18 -68 Q23 -68 24 -64 L30 -36Z" stroke-width=".8" class="rel-plateado tra-plateado-borde"/>
+      <rect x="-38" y="-38" width="76" height="34" rx="9" stroke-width=".8" class="rel-plateado tra-plateado-borde"/>
+      <path d="M-24 -38 L-19 -63 Q-18 -65 -16 -65 L16 -65 Q18 -65 19 -63 L24 -38Z" opacity=".85" class="rel-vidrio"/>
+      <path d="M0 -38 L12 -63 M0 -38 L-12 -60" stroke-width="1" opacity=".5" class="tra-negro-auto"/>
+      <path d="M-34 -32 Q0 -39 34 -32" fill="none" stroke-width="1" class="tra-plateado-borde"/>
+      <path d="M-36 -30 L-18 -30 L-14 -22 L-36 -20Z M36 -30 L18 -30 L14 -22 L36 -20Z" class="rel-luz-honda"/>
+      <rect x="-16" y="-27" width="32" height="8" rx="3" class="rel-negro-auto"/><rect x="-14" y="-24" width="28" height="2" class="rel-plateado-brillo"/>
+      <rect x="-34" y="-16" width="68" height="9" rx="4" class="rel-plateado-oscuro"/>
+      <rect x="-16" y="-15" width="32" height="10" rx="1.5" stroke-width=".7" class="rel-blanco tra-negro-auto"/>
+      <text x="0" y="-7.4" text-anchor="middle" font-size="7.6" font-weight="700" font-family="Arial, Helvetica, sans-serif" textLength="26" lengthAdjust="spacingAndGlyphs" class="rel-negro-auto">LUR853</text>
     </g>
   </svg></p>
 </section>
