@@ -1,101 +1,320 @@
-(function () {
-  var body = document.body, gift = document.getElementById('gift');
-  var cv = document.getElementById('fx'), ctx = cv.getContext('2d');
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var W = 0, H = 0, parts = [], rockets = [], timer = null, raf = null;
-  var colors = ['#9fd0ff', '#ffffff', '#ff8fa8', '#ffd98a', '#b9a6ff', '#ff4d5e', '#5be08f'];
+const reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const duracion = (milisegundos) => (reducirMovimiento ? 1 : milisegundos);
 
-  function resize() {
-    var d = window.devicePixelRatio || 1;
-    W = window.innerWidth; H = window.innerHeight;
-    cv.width = W * d; cv.height = H * d;
-    ctx.setTransform(d, 0, 0, d, 0, 0);
-  }
-  window.addEventListener('resize', resize); resize();
+/* ---------- Elementos de la página ---------- */
+const cuerpo = document.body;
+const regalo = document.getElementById('regalo');
+const tapa = document.querySelector('.tapa');
+const brillo = document.querySelector('.brillo');
+const corazon = document.querySelector('.corazon');
+const latido = document.querySelector('.latido');
+const surfista = document.querySelector('.surfista');
+const olaFondo = document.querySelector('.ola-fondo');
+const olaFrente = document.querySelector('.ola-frente');
+const lienzoEstrellas = document.getElementById('estrellas');
+const lienzoFuegos = document.getElementById('fuegos');
+const dibujoEstrellas = lienzoEstrellas.getContext('2d');
+const dibujoFuegos = lienzoFuegos.getContext('2d');
 
-  function launch() {
-    var r = gift.getBoundingClientRect();
-    if (r.bottom < 0) return;
-    var tx = W * (0.12 + Math.random() * 0.76), ty = H * (0.1 + Math.random() * 0.4);
-    var sx = r.left + r.width / 2, sy = r.top + r.height * 0.3;
-    var t = 38 + Math.random() * 14;
-    rockets.push({ x: sx, y: sy, vx: (tx - sx) / t, vy: (ty - sy) / t, life: t, c: colors[(Math.random() * colors.length) | 0] });
-  }
+/* ---------- Colores: se leen de estilos.css ---------- */
+const estiloRaiz = getComputedStyle(document.documentElement);
+const leerColor = (nombre) => estiloRaiz.getPropertyValue(nombre).trim();
+const coloresFuegos = [
+  '--fuego-celeste', '--fuego-blanco', '--fuego-rosa', '--fuego-dorado',
+  '--fuego-violeta', '--fuego-rojo', '--fuego-verde',
+].map(leerColor);
+const colorBlanco = leerColor('--fuego-blanco');
+const colorEstrella = leerColor('--estrella');
 
-  function explode(x, y, c) {
-    var n = reduce ? 24 : 70;
-    for (var i = 0; i < n; i++) {
-      var a = Math.PI * 2 * i / n, s = 1.2 + Math.random() * 3.2;
-      parts.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 60 + Math.random() * 30, max: 90, c: Math.random() < .7 ? c : '#fff' });
-    }
-  }
+/* ---------- Tamaño de los lienzos ---------- */
+let ancho = 0;
+let alto = 0;
 
-  function frame() {
-    ctx.globalCompositeOperation = 'destination-out';
-    ctx.fillStyle = 'rgba(0,0,0,0.2)';
-    ctx.fillRect(0, 0, W, H);
-    ctx.globalCompositeOperation = 'lighter';
-    var i, p;
-    for (i = rockets.length - 1; i >= 0; i--) {
-      p = rockets[i]; p.x += p.vx; p.y += p.vy; p.life--;
-      ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, 6.3); ctx.fill();
-      if (p.life <= 0) { explode(p.x, p.y, p.c); rockets.splice(i, 1); }
-    }
-    for (i = parts.length - 1; i >= 0; i--) {
-      p = parts[i]; p.vx *= 0.97; p.vy = p.vy * 0.97 + 0.045; p.x += p.vx; p.y += p.vy; p.life--;
-      ctx.globalAlpha = Math.max(p.life / p.max, 0);
-      ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, 6.3); ctx.fill();
-      if (p.life <= 0) parts.splice(i, 1);
-    }
-    ctx.globalAlpha = 1;
-    if (parts.length || rockets.length || timer) raf = requestAnimationFrame(frame);
-    else { raf = null; ctx.clearRect(0, 0, W, H); }
-  }
+function ajustarLienzos() {
+  const densidad = window.devicePixelRatio || 1;
+  ancho = window.innerWidth;
+  alto = window.innerHeight;
+  [lienzoEstrellas, lienzoFuegos].forEach((lienzo) => {
+    lienzo.width = ancho * densidad;
+    lienzo.height = alto * densidad;
+    lienzo.getContext('2d').setTransform(densidad, 0, 0, densidad, 0, 0);
+  });
+}
+window.addEventListener('resize', ajustarLienzos);
+ajustarLienzos();
 
-  function setOpen(open) {
-    body.classList.toggle('open', open);
-    gift.setAttribute('aria-pressed', open);
-    gift.setAttribute('aria-label', open ? 'Cerrar regalo / Close gift / 선물 닫기' : 'Abrir regalo / Open gift / 선물 열기');
-    if (open) {
-      launch(); setTimeout(launch, 250); setTimeout(launch, 500);
-      timer = setInterval(launch, reduce ? 1400 : 650);
-      if (!raf) raf = requestAnimationFrame(frame);
-    } else {
-      clearInterval(timer); timer = null;
-    }
-  }
-  gift.addEventListener('click', function () { setOpen(!body.classList.contains('open')); });
-  var sc = document.getElementById('snow'), sx = sc.getContext('2d'), flakes = [];
-  function sizeSnow() { var d = window.devicePixelRatio || 1; sc.width = W * d; sc.height = H * d; sx.setTransform(d, 0, 0, d, 0, 0); }
-  window.addEventListener('resize', sizeSnow); sizeSnow();
-  for (var k = 0; k < (reduce ? 30 : 90); k++) flakes.push({ x: Math.random() * W, y: Math.random() * H * .75, r: .6 + Math.random() * 1.4, s: .3 + Math.random() * .8, p: Math.random() * 6.3 });
-  function snow(t) {
-    sx.clearRect(0, 0, W, H);
-    flakes.forEach(function (f) {
-      sx.globalAlpha = reduce ? .6 : .25 + .6 * (.5 + .5 * Math.sin(t / 700 + f.p));
-      sx.fillStyle = '#fff'; sx.beginPath(); sx.arc(f.x, f.y, f.r, 0, 6.3); sx.fill();
-    });
-    if (!reduce) requestAnimationFrame(snow);
-  }
-  requestAnimationFrame(snow);
+/* =====================================================
+   Animaciones del regalo (se abren y se cierran al revés)
+   ===================================================== */
+function crearAnimacion(elemento, fotogramas, opciones) {
+  const animacion = elemento.animate(fotogramas, { fill: 'both', ...opciones });
+  animacion.pause();
+  return animacion;
+}
 
-  var lt = document.getElementById('lights'), lc = ['#ff4d5e', '#ffd98a', '#5be08f', '#9fd0ff'], n = Math.max(8, Math.round(W / 46));
-  for (var j = 0; j < n; j++) {
-    var b = document.createElement('span');
-    b.style.left = (j + .5) / n * 100 + '%';
-    b.style.top = (4 + 12 * Math.sin((j % 4) / 3 * Math.PI)) + 'px';
-    b.style.color = lc[j % 4];
-    b.style.animationDelay = (j * .23) + 's';
-    lt.appendChild(b);
-  }
+const animacionTapa = crearAnimacion(
+  tapa,
+  [
+    { transform: 'translate(0px, 0px) rotate(0deg)' },
+    { transform: 'translate(34px, -52px) rotate(24deg)' },
+  ],
+  { duration: duracion(700), easing: 'cubic-bezier(.3, 1.3, .5, 1)' }
+);
 
-  var lines = document.querySelectorAll('.letter p');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.4 });
-    lines.forEach(function (p) { io.observe(p); });
+const animacionBrillo = crearAnimacion(
+  brillo,
+  [{ opacity: 0 }, { opacity: 1 }],
+  { duration: duracion(600), delay: duracion(200) }
+);
+
+const animacionCorazon = crearAnimacion(
+  corazon,
+  [
+    { opacity: 0, transform: 'scale(0) translateY(60px)' },
+    { opacity: 1, transform: 'scale(1) translateY(0px)' },
+  ],
+  { duration: duracion(900), delay: duracion(550), easing: 'cubic-bezier(.2, 1.4, .4, 1)' }
+);
+
+const animacionLatido = latido.animate(
+  [{ transform: 'scale(1)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }],
+  { duration: 1600, delay: 1600, iterations: Infinity, easing: 'ease-in-out' }
+);
+animacionLatido.pause();
+
+function reproducirRegalo(abrir) {
+  [animacionTapa, animacionBrillo, animacionCorazon].forEach((animacion) => {
+    animacion.playbackRate = abrir ? 1 : -1;
+    animacion.play();
+  });
+  if (abrir && !reducirMovimiento) {
+    animacionLatido.currentTime = 0;
+    animacionLatido.play();
   } else {
-    lines.forEach(function (p) { p.classList.add('in'); });
+    animacionLatido.pause();
+    animacionLatido.currentTime = 0;
   }
-})();
+}
+
+/* =====================================================
+   Animaciones del paisaje (siempre en movimiento)
+   ===================================================== */
+function moverPaisaje() {
+  if (reducirMovimiento) return;
+  const moverOla = (ola, milisegundos, direccion) => ola.animate(
+    [{ transform: 'translateX(0)' }, { transform: 'translateX(-50%)' }],
+    { duration: milisegundos, iterations: Infinity, easing: 'linear', direction: direccion }
+  );
+  moverOla(olaFondo, 18000, 'reverse');
+  moverOla(olaFrente, 11000, 'normal');
+
+  surfista.animate(
+    [{ transform: 'translateX(-140px)' }, { transform: `translateX(${ancho}px)` }],
+    { duration: 16000, iterations: Infinity, easing: 'linear' }
+  );
+  surfista.querySelector('svg').animate(
+    [
+      { transform: 'translateY(0px) rotate(0deg)' },
+      { transform: 'translateY(-6px) rotate(-3deg)' },
+      { transform: 'translateY(0px) rotate(0deg)' },
+    ],
+    { duration: 2200, iterations: Infinity, easing: 'ease-in-out' }
+  );
+}
+
+/* ---------- Luces que titilan ---------- */
+function crearGuirnalda() {
+  const guirnalda = document.querySelector('.luces');
+  const cantidad = Math.max(8, Math.round(ancho / 46));
+  for (let i = 0; i < cantidad; i++) {
+    const foco = document.createElement('span');
+    foco.className = 'foco';
+    guirnalda.appendChild(foco);
+  }
+}
+
+function hacerTitilar(focos, retrasoPorFoco) {
+  if (reducirMovimiento) return;
+  focos.forEach((foco, posicion) => {
+    foco.animate(
+      [{ opacity: 1 }, { opacity: 0.35 }, { opacity: 1 }],
+      { duration: 1800, delay: posicion * retrasoPorFoco, iterations: Infinity, easing: 'ease-in-out' }
+    );
+  });
+}
+
+/* ---------- Estrellas del cielo ---------- */
+const cantidadEstrellas = reducirMovimiento ? 30 : 90;
+const estrellas = Array.from({ length: cantidadEstrellas }, () => ({
+  x: Math.random() * ancho,
+  y: Math.random() * alto * 0.75,
+  radio: 0.6 + Math.random() * 1.4,
+  fase: Math.random() * 6.3,
+}));
+
+function dibujarEstrellas(tiempo) {
+  dibujoEstrellas.clearRect(0, 0, ancho, alto);
+  dibujoEstrellas.fillStyle = colorEstrella;
+  estrellas.forEach((estrella) => {
+    const titileo = 0.5 + 0.5 * Math.sin(tiempo / 700 + estrella.fase);
+    dibujoEstrellas.globalAlpha = reducirMovimiento ? 0.6 : 0.25 + 0.6 * titileo;
+    dibujoEstrellas.beginPath();
+    dibujoEstrellas.arc(estrella.x, estrella.y, estrella.radio, 0, Math.PI * 2);
+    dibujoEstrellas.fill();
+  });
+  if (!reducirMovimiento) requestAnimationFrame(dibujarEstrellas);
+}
+
+/* =====================================================
+   Fuegos artificiales
+   ===================================================== */
+let cohetes = [];
+let chispas = [];
+let temporizadorFuegos = null;
+let cuadroFuegos = null;
+
+function lanzarCohete() {
+  const caja = regalo.getBoundingClientRect();
+  if (caja.bottom < 0) return; // el regalo ya no se ve en pantalla
+  const salidaX = caja.left + caja.width / 2;
+  const salidaY = caja.top + caja.height * 0.3;
+  const destinoX = ancho * (0.12 + Math.random() * 0.76);
+  const destinoY = alto * (0.1 + Math.random() * 0.4);
+  const cuadros = 38 + Math.random() * 14;
+  cohetes.push({
+    x: salidaX,
+    y: salidaY,
+    velocidadX: (destinoX - salidaX) / cuadros,
+    velocidadY: (destinoY - salidaY) / cuadros,
+    vida: cuadros,
+    color: coloresFuegos[Math.floor(Math.random() * coloresFuegos.length)],
+  });
+}
+
+function explotar(x, y, color) {
+  const cantidad = reducirMovimiento ? 24 : 70;
+  for (let i = 0; i < cantidad; i++) {
+    const angulo = (Math.PI * 2 * i) / cantidad;
+    const fuerza = 1.2 + Math.random() * 3.2;
+    chispas.push({
+      x, y,
+      velocidadX: Math.cos(angulo) * fuerza,
+      velocidadY: Math.sin(angulo) * fuerza,
+      vida: 60 + Math.random() * 30,
+      vidaTotal: 90,
+      color: Math.random() < 0.7 ? color : colorBlanco,
+    });
+  }
+}
+
+function dibujarPunto(x, y, color) {
+  dibujoFuegos.fillStyle = color;
+  dibujoFuegos.beginPath();
+  dibujoFuegos.arc(x, y, 2, 0, Math.PI * 2);
+  dibujoFuegos.fill();
+}
+
+function dibujarFuegos() {
+  // Se borra un poco en cada cuadro para dejar estela
+  dibujoFuegos.globalCompositeOperation = 'destination-out';
+  dibujoFuegos.fillStyle = 'rgba(0, 0, 0, 0.2)';
+  dibujoFuegos.fillRect(0, 0, ancho, alto);
+  dibujoFuegos.globalCompositeOperation = 'lighter';
+
+  for (let i = cohetes.length - 1; i >= 0; i--) {
+    const cohete = cohetes[i];
+    cohete.x += cohete.velocidadX;
+    cohete.y += cohete.velocidadY;
+    cohete.vida--;
+    dibujarPunto(cohete.x, cohete.y, cohete.color);
+    if (cohete.vida <= 0) {
+      explotar(cohete.x, cohete.y, cohete.color);
+      cohetes.splice(i, 1);
+    }
+  }
+
+  for (let i = chispas.length - 1; i >= 0; i--) {
+    const chispa = chispas[i];
+    chispa.velocidadX *= 0.97;
+    chispa.velocidadY = chispa.velocidadY * 0.97 + 0.045; // la gravedad las baja
+    chispa.x += chispa.velocidadX;
+    chispa.y += chispa.velocidadY;
+    chispa.vida--;
+    dibujoFuegos.globalAlpha = Math.max(chispa.vida / chispa.vidaTotal, 0);
+    dibujarPunto(chispa.x, chispa.y, chispa.color);
+    if (chispa.vida <= 0) chispas.splice(i, 1);
+  }
+  dibujoFuegos.globalAlpha = 1;
+
+  if (chispas.length || cohetes.length || temporizadorFuegos) {
+    cuadroFuegos = requestAnimationFrame(dibujarFuegos);
+  } else {
+    cuadroFuegos = null;
+    dibujoFuegos.clearRect(0, 0, ancho, alto);
+  }
+}
+
+function comenzarFuegos() {
+  lanzarCohete();
+  setTimeout(lanzarCohete, 250);
+  setTimeout(lanzarCohete, 500);
+  temporizadorFuegos = setInterval(lanzarCohete, reducirMovimiento ? 1400 : 650);
+  if (!cuadroFuegos) cuadroFuegos = requestAnimationFrame(dibujarFuegos);
+}
+
+function detenerFuegos() {
+  clearInterval(temporizadorFuegos);
+  temporizadorFuegos = null;
+}
+
+/* =====================================================
+   Abrir y cerrar el regalo
+   ===================================================== */
+function alternarRegalo() {
+  const abrir = !cuerpo.classList.contains('abierto');
+  cuerpo.classList.toggle('abierto', abrir);
+  regalo.setAttribute('aria-pressed', abrir);
+  regalo.setAttribute(
+    'aria-label',
+    abrir ? 'Cerrar regalo / Close gift / 선물 닫기' : 'Abrir regalo / Open gift / 선물 열기'
+  );
+  reproducirRegalo(abrir);
+  if (abrir) comenzarFuegos();
+  else detenerFuegos();
+}
+regalo.addEventListener('click', alternarRegalo);
+
+/* =====================================================
+   Las frases del mensaje aparecen al bajar
+   ===================================================== */
+function mostrarFrase(frase) {
+  frase.animate(
+    [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'translateY(0px)' }],
+    { duration: 900, easing: 'ease', fill: 'forwards' }
+  );
+}
+
+function prepararMensaje() {
+  if (reducirMovimiento) return; // el CSS ya las deja visibles
+  const frases = document.querySelectorAll('.carta p');
+  if (!('IntersectionObserver' in window)) {
+    frases.forEach(mostrarFrase);
+    return;
+  }
+  const observador = new IntersectionObserver((entradas) => {
+    entradas.forEach((entrada) => {
+      if (!entrada.isIntersecting) return;
+      mostrarFrase(entrada.target);
+      observador.unobserve(entrada.target);
+    });
+  }, { threshold: 0.4 });
+  frases.forEach((frase) => observador.observe(frase));
+}
+
+/* ---------- Todo en marcha ---------- */
+crearGuirnalda();
+hacerTitilar(document.querySelectorAll('.luces .foco'), 230);
+hacerTitilar(document.querySelectorAll('.escena .foco'), 200);
+moverPaisaje();
+requestAnimationFrame(dibujarEstrellas);
+prepararMensaje();
